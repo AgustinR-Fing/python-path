@@ -2,6 +2,7 @@ import os
 from flask import Flask
 from dotenv import load_dotenv
 from app.database import db
+from app.routes.users import users_bp
 
 def create_app(): # Factory
 
@@ -14,6 +15,8 @@ def create_app(): # Factory
     db.init_app(app) # Le indico al traductor donde tiene que trabajar (cual base de datos)
 
     # Registrar rutas
+    app.register_blueprint(users_bp)
+
     @app.route("/ping") # Registra la funcion ping() como endpoint de la URL /ping (no modifica la funcion)
     def ping():
         return {"status": "ok"}
