@@ -3,6 +3,7 @@ from flask import Flask
 from dotenv import load_dotenv
 from app.database import db
 from app.routes.users import users_bp
+from app.routes.tasks import tasks_bp
 
 def create_app(): # Factory
 
@@ -16,6 +17,7 @@ def create_app(): # Factory
 
     # Registrar rutas
     app.register_blueprint(users_bp)
+    app.register_blueprint(tasks_bp)
 
     @app.route("/ping") # Registra la funcion ping() como endpoint de la URL /ping (no modifica la funcion)
     def ping():
