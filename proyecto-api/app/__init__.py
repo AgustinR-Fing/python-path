@@ -23,4 +23,8 @@ def create_app(): # Factory
     def ping():
         return {"status": "ok"}
 
+    @app.errorhandler(404)
+    def not_found(error):
+        return {"error": "not found"}, 404
+
     return app
